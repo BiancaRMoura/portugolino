@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Portugolino</title>
+<meta name="claude:search" content="Curso em forma de jogo para crianças aprenderem programação em português, com uma linguagem parecida com portugol. A criança segue um mapa de 8 módulos com tutoriais guiados pela coruja Lila, perguntas, quebra-cabeças de código e desafios, vê elevador, robô e semáforo obedecerem na tela e ganha figurinhas. Tem área para adultos com o progresso. Parecido com Flexbox Froggy, Scratch e Code.org.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fira+Code:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<button class="theme-btn" id="theme-btn" aria-label="Alternar tema"><span class="theme-icon-sun">&#x2600;&#xFE0F;</span><span class="theme-icon-moon">&#x1F319;</span></button>
+<div class="mapa" id="mapa" hidden>
+  <header class="faixa">
+    <div class="quem" id="quem"></div>
+    <div><h1>Portugolino</h1><p id="oi"></p></div>
+    <div class="menu"><button class="sec" data-ir="livre">Brincar livre</button><button class="sec" data-ir="caderno">Meu caderno</button><button class="sec" data-ir="adulto">Para adultos</button></div>
+    <div class="prog"><div><i id="barra"></i></div><span id="conta"></span><span id="nuvem" role="status"></span></div>
+  </header>
+  <main class="terra" id="terra"></main>
+</div>
+<main class="pag" id="pag" hidden></main>
+<div class="app" id="app" hidden>
+  <main class="painel">
+    <div class="topo"><button class="sec" data-ir="mapa">Mapa</button><strong id="modulo"></strong></div>
+    <nav class="mundos" id="mundos" aria-label="Escolha o que programar"></nav>
+    <nav class="fases" id="fases" aria-label="Atividades do módulo"></nav>
+    <h2 id="titulo"></h2>
+    <div class="lila"><div id="lila"></div><div class="balao"><p id="texto" aria-live="polite"></p><button id="ouvir" hidden>Ouvir</button></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="editor" id="editor">
+      <div class="fixo">início</div>
+      <div class="area"><div class="marca" id="marca"></div><pre class="nums" id="nums" aria-hidden="true"></pre><pre class="cor" id="cor" aria-hidden="true"></pre>
+      <textarea id="codigo" aria-label="Seu programa" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
+      <div class="fixo">fim</div>
+    </div>
+    <div class="acoes"><button id="rodar">Rodar</button><button class="sec" id="desfazer">Desfazer</button><button class="sec" id="recomecar">Recomeçar</button><button class="sec" id="dica">Dica</button><button class="sec" id="vel"></button><button class="sec" id="som"></button></div>
+    <div id="aviso" role="status"></div>
+    <details id="todos"><summary>Todos os comandos</summary><dl id="ajuda"></dl></details>
+  </main>
+  <section class="cena" id="cena" aria-label="Cena do jogo">
+    <svg class="fundo" viewBox="0 0 800 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <g class="dia"><circle cx="90" cy="110" r="58" fill="#ffe27a"/></g>
+      <g class="noite"><path d="M104 60A50 50 0 1 0 150 128 44 44 0 0 1 104 60Z" fill="#fff3d1"/><g fill="#fff3d1"><circle cx="220" cy="60" r="3"/><circle cx="330" cy="130" r="2.5"/><circle cx="470" cy="50" r="3"/><circle cx="590" cy="120" r="2.5"/><circle cx="720" cy="200" r="3"/><circle cx="60" cy="280" r="2.5"/><circle cx="760" cy="380" r="3"/></g></g>
+      <g fill="var(--nuvem)"><path d="M560 190q4-34 38-30 14-34 50-20 26-8 34 20 34 0 32 30Z"/><path d="M10 350q4-26 30-24 14-28 44-14 26-2 28 38Z" opacity=".8"/></g>
+      <path d="M0 640Q160 520 330 620T640 590 800 610V800H0Z" fill="var(--chao)" opacity=".55"/>
+    </svg>
+    <svg class="palco" id="palco" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animação do programa"></svg>
+    <div class="fala" id="fala" role="status"></div><div class="confete" id="confete"></div>
+  </section>
+</div>
+<script src="linguagem.js"></script>
+<script src="mundos.js"></script>
+<script src="config.js"></script>
+<script src="trilha.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
